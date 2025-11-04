@@ -1,56 +1,58 @@
+// java
 package rest.model;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
+@JacksonXmlRootElement(localName = "WarehouseData")
 public class WarehouseData {
-	
-	private String warehouseID;
-	private String warehouseName;
-	private String timestamp;
 
-	/**
-	 * Constructor
-	 */
-	public WarehouseData() {
-		
-		this.timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(new Date());
+    private String warehouseID;
+    private String warehouseName;
+    private String timestamp;
+    private String warehouseAddress;
+    private String warehousePostalCode;
+    private String warehouseCity;
+    private String warehouseCountry;
 
-	}
-	
-	/**
-	 * Setter and Getter Methods
-	 */
-	public String getWarehouseID() {
-		return warehouseID;
-	}
+    @JacksonXmlElementWrapper(localName = "productData")
+    @JacksonXmlProperty(localName = "product")
+    private List<ProductData> productData;
 
-	public void setWarehouseID(String warehouseID) {
-		this.warehouseID = warehouseID;
-	}
+    public WarehouseData() {
+        this.timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(new Date());
+    }
 
-	public String getWarehouseName() {
-		return warehouseName;
-	}
+    public String getWarehouseAddress() { return warehouseAddress; }
+    public void setWarehouseAddress(String warehouseAddress) { this.warehouseAddress = warehouseAddress; }
 
-	public void setWarehouseName(String warehouseName) {
-		this.warehouseName = warehouseName;
-	}
+    public String getWarehousePostalCode() { return warehousePostalCode; }
+    public void setWarehousePostalCode(String warehousePostalCode) { this.warehousePostalCode = warehousePostalCode; }
 
-	public String getTimestamp() {
-		return timestamp;
-	}
+    public String getWarehouseCity() { return warehouseCity; }
+    public void setWarehouseCity(String warehouseCity) { this.warehouseCity = warehouseCity; }
 
-	public void setTimestamp(String timestamp) {
-		this.timestamp = timestamp;
-	}
+    public String getWarehouseCountry() { return warehouseCountry; }
+    public void setWarehouseCountry(String warehouseCountry) { this.warehouseCountry = warehouseCountry; }
 
-	/**
-	 * Methods
-	 */
-	@Override
-	public String toString() {
-		String info = String.format("Warehouse Info: ID = %s, timestamp = %s", warehouseID, timestamp );
-		return info;
-	}
+    public List<ProductData> getProductData() { return productData; }
+    public void setProductData(List<ProductData> productData) { this.productData = productData; }
+
+    public String getWarehouseID() { return warehouseID; }
+    public void setWarehouseID(String warehouseID) { this.warehouseID = warehouseID; }
+
+    public String getWarehouseName() { return warehouseName; }
+    public void setWarehouseName(String warehouseName) { this.warehouseName = warehouseName; }
+
+    public String getTimestamp() { return timestamp; }
+    public void setTimestamp(String timestamp) { this.timestamp = timestamp; }
+
+    @Override
+    public String toString() {
+        return String.format("Warehouse Info: ID = %s, timestamp = %s", warehouseID, timestamp);
+    }
 }
