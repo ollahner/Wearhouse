@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <title>Warehouse Consumer</title>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input, button { margin: 4px; padding: 6px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f0f0f0; }
+        .meta { margin-top: 12px; }
+    </style>
+</head>
+<body>
+<h2>Warehouse Consumer</h2>
+
+<div>
+    <label>Warehouse ID: <input id="warehouseId" value="001"></label>
+    <button id="loadBtn">Laden</button>
+</div>
+
+<div class="meta">
+    <label>Filter Standort (city): <input id="filterCity" placeholder="z. B. Linz"></label>
+    <label>Filter Produktname: <input id="filterProduct" placeholder="Teil des Produktnamens"></label>
+    <button id="applyFilters">Filter anwenden</button>
+    <button id="clearFilters">Filter zurücksetzen</button>
+</div>
+
+<div id="warehouseInfo"></div>
+
+<table id="productsTable">
+    <thead>
+    <tr>
+        <th>productID</th>
+        <th>productName</th>
+        <th>productCategory</th>
+        <th>productQuantity</th>
+        <th>productUnit</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="/consumer.js"></script>
+</body>
+</html>
